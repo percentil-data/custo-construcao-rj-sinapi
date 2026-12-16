@@ -51,9 +51,9 @@ Todos os dados são públicos.
 
 Precisa de Python 3.10 ou mais novo.
 
-1. Baixe os dados públicos e coloque numa pasta `dados_brutos/`:
-   - a tabela 2296 do [SIDRA/IBGE](https://sidra.ibge.gov.br/tabela/2296), exportada em CSV com o nome `tabela2296.csv` (custo médio por m², mão de obra e materiais, Brasil e estados, todos os meses do período);
-   - dois pacotes mensais do SINAPI no site da Caixa, no formato `SINAPI-AAAA-MM-formato-xlsx.zip` (o mais antigo e o mais recente que você quer comparar).
+1. Confira a pasta `dados_brutos/`:
+   - a tabela 2296 do [SIDRA/IBGE](https://sidra.ibge.gov.br/tabela/2296) já está lá, como `tabela2296.csv` (custo médio por m², mão de obra e materiais, Brasil e estados, dez/2024 a nov/2026). Para outro período, exporte de novo em CSV com o mesmo nome;
+   - baixe dois pacotes mensais do SINAPI no site da Caixa, no formato `SINAPI-AAAA-MM-formato-xlsx.zip` (o mais antigo e o mais recente que você quer comparar), e coloque na mesma pasta. Eles não estão no repositório porque têm cerca de 15 MB cada.
 2. Rode:
 
 ```bash
@@ -61,7 +61,7 @@ pip install -r requirements.txt
 python preparar_base.py
 ```
 
-3. O script grava em `dados_tratados/` os arquivos `custo_m2_uf_mensal.csv` e `insumos_rj_comparacao.csv`, que são a origem do painel no Power BI.
+3. O script grava em `dados_tratados/` os arquivos `custo_m2_uf_mensal.csv` e `insumos_rj_comparacao.csv`, que são a origem do painel no Power BI. Os dois já estão no repositório, gerados com os pacotes de jan/2025 e nov/2026.
 
 Para olhar outro estado, troque `UF_ALVO = "RJ"` no começo do script.
 
